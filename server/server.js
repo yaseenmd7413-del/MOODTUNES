@@ -1,31 +1,41 @@
 /**
  * server.js
- * Main entry point for the MoodTunes Node.js/Express backend.
- * This file configures the server and defines basic routes.
+ * Main entry point for the MoodTunes backend API.
+ * Configures Express, middleware, and connects routes.
  */
 
+require('dotenv').config();
 const express = require('express');
-const path = require('path');
+const cors = require('cors');
+const errorHandler = require('./middleware/errorHandler');
 
-// Initialize the Express application
+// Import routes
+const moodRoutes = require('./routes/moodRoutes');
+const musicRoutes = require('./routes/musicRoutes');
+const userRoutes = require('./routes/userRoutes');
+
 const app = express();
-
-// Define the port, defaulting to 3000 if not specified in environment variables
 const PORT = process.env.PORT || 3000;
 
-// Middleware to serve static files from the 'client' directory
-// This allows the frontend HTML, CSS, and JS to be served by the backend
-app.use(express.static(path.join(__dirname, '../client')));
+// Middleware
+app.use(cors()); // Enable CORS for frontend communication
+app.use(express.json()); // Parse incoming JSON requests
 
-// Middleware to parse incoming JSON requests
-app.use(express.json());
-
-// Basic API route for health check
-app.get('/api/health', (req, res) => {
-    res.json({ status: 'success', message: 'MoodTunes API is running!' });
+// Root Route
+app.get('/', (req, res) => {
+  res.json({ message: 'MoodTunes API Running' });
 });
 
-// Start the server and listen on the specified port
+// API Routes
+app.use('/api/moods', moodRoutes);
+// We mount musicRoutes on /api/recommend as requested
+app.use('/api/recommend', musicRoutes); 
+app.use('/api/users', userRoutes);
+
+// Global Error Handler Middleware
+// Must be registered after all routes
+app.use(errorHandler);
+
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
