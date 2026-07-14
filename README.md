@@ -4,8 +4,8 @@
 MoodTunes is a web application that recommends music based on the user's mood. Users can select from various moods such as Happy, Sad, Relaxed, Angry, Energetic, Romantic, and Calm. Future updates will integrate the Spotify API to provide personalized playlist recommendations.
 
 ## Team Members
-- [Your Name/Teammate 1]
-- [Your Name/Teammate 2]
+- SAKUTA
+- NEXYYY
 
 ## Folder Structure
 ```text
