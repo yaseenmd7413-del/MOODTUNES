@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTunes - Music for Your Mood</title>
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>MoodTunes</h1>
+        <p>Discover music based on your current mood.</p>
+    </header>
+
+    <main>
+        <!-- Mood selection interface will go here -->
+        <section id="mood-selector">
+            <h2>How are you feeling today?</h2>
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="Happy">Happy</button>
+                <button class="mood-btn" data-mood="Sad">Sad</button>
+                <button class="mood-btn" data-mood="Relaxed">Relaxed</button>
+                <button class="mood-btn" data-mood="Angry">Angry</button>
+                <button class="mood-btn" data-mood="Energetic">Energetic</button>
+                <button class="mood-btn" data-mood="Romantic">Romantic</button>
+                <button class="mood-btn" data-mood="Calm">Calm</button>
+            </div>
+        </section>
+
+        <!-- Recommended music will be displayed here -->
+        <section id="music-recommendations">
+            <!-- Dynamic content populated by JavaScript -->
+        </section>
+    </main>
+
+    <!-- Link to the external JavaScript file -->
+    <script src="js/app.js"></script>
+</body>
+</html>
